@@ -1,0 +1,41 @@
+Este es mi ejercicio en mongo, y debo decir que mi interacción con mongo atlas y mongo compass ha sido un poco frustrante al inicio pero luego las cosas funcionaron de buena forma, aunque a mi parecer no es tan intuitiva pero la inteligencia artificial de mongo atlas es de mucha ayuda.
+
+
+
+
+cliente = MongoClient("mongodb+srv://navarretejuan206_db_user:And3je9lb1HSokOX@cluster1.xtpgfs8.mongodb.net/")
+
+while True:
+    print("\n--- MENÚ DE ESTUDIANTES ---")
+    print("1. Insertar estudiante")
+    print("2. Listar estudiantes")
+    print("3. Actualizar edad de un estudiante")
+    print("4. Eliminar estudiante")
+    print("5. Salir")
+
+    opcion = input("\nElige una opción (1-5): ")
+
+    if opcion == "1":
+        nombre  = input("Nombre del estudiante: ")
+        edad    = int(input("Edad: "))
+        carrera = input("Carrera: ")
+        insertar_estudiante(nombre, edad, carrera)
+
+    elif opcion == "2":
+        listar_estudiantes()
+
+    elif opcion == "3":
+        nombre    = input("Nombre del estudiante a actualizar: ")
+        nueva_edad = int(input("Nueva edad: "))
+        actualizar_edad(nombre, nueva_edad)
+
+    elif opcion == "4":
+        nombre = input("Nombre del estudiante a eliminar: ")
+        eliminar_estudiante(nombre)
+
+    elif opcion == "5":
+        print("¡Hasta luego!")
+        break
+
+    else:
+        print("Opción inválida. Por favor elige entre 1 y 5.")
